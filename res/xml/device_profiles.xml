@@ -26,24 +26,21 @@
         launcher:numHotseatIcons="2"
         launcher:dbFile="launcher_2_by_2.db"
         launcher:defaultLayoutId="@xml/default_workspace_2x2"
+        launcher:workspaceSpecsId="@xml/spec_handheld_workspace_2x2"
+        launcher:allAppsSpecsId="@xml/spec_handheld_all_apps_2x2"
+        launcher:folderSpecsId="@xml/spec_handheld_folder_2x2"
+        launcher:hotseatSpecsId="@xml/spec_handheld_hotseat_2x2"
+        launcher:workspaceCellSpecsId="@xml/spec_handheld_workspace_cell_2x2"
+        launcher:allAppsCellSpecsId="@xml/spec_handheld_all_apps_cell_2x2"
         launcher:deviceCategory="phone" >
 
         <display-option
-            launcher:name="Super Short Stubby"
-            launcher:minWidthDps="200"
-            launcher:minHeightDps="200"
-            launcher:iconImageSize="48"
-            launcher:iconTextSize="13.0"
-            launcher:allAppsBorderSpace="16"
-            launcher:allAppsCellHeight="104"
-            launcher:canBeDefault="true" />
-
-        <display-option
-            launcher:name="Shorter Stubby"
-            launcher:minWidthDps="200"
-            launcher:minHeightDps="300"
-            launcher:iconImageSize="48"
-            launcher:iconTextSize="13.0"
+            launcher:name="Pixel 2021"
+            launcher:minWidthDps="367"
+            launcher:minHeightDps="838"
+            launcher:iconImageSize="157"
+            launcher:iconTextSize="24"
+            launcher:iconTextSizeLandscape="12"
             launcher:allAppsBorderSpace="16"
             launcher:allAppsCellHeight="104"
             launcher:canBeDefault="true" />
@@ -59,24 +56,20 @@
         launcher:numHotseatIcons="3"
         launcher:dbFile="launcher_3_by_3.db"
         launcher:defaultLayoutId="@xml/default_workspace_3x3"
+        launcher:workspaceSpecsId="@xml/spec_handheld_workspace_3_col"
+        launcher:allAppsSpecsId="@xml/spec_handheld_all_apps_col"
+        launcher:folderSpecsId="@xml/spec_handheld_folder_3x3"
+        launcher:hotseatSpecsId="@xml/spec_handheld_hotseat_3x3"
+        launcher:workspaceCellSpecsId="@xml/spec_handheld_workspace_cell_3x3"
+        launcher:allAppsCellSpecsId="@xml/spec_handheld_all_apps_cell_3x3"
         launcher:deviceCategory="phone" >
 
         <display-option
-            launcher:name="Super Short Stubby"
-            launcher:minWidthDps="255"
-            launcher:minHeightDps="300"
-            launcher:iconImageSize="48"
-            launcher:iconTextSize="13.0"
-            launcher:allAppsBorderSpace="16"
-            launcher:allAppsCellHeight="104"
-            launcher:canBeDefault="true" />
-
-        <display-option
-            launcher:name="Shorter Stubby"
-            launcher:minWidthDps="255"
-            launcher:minHeightDps="400"
-            launcher:iconImageSize="48"
-            launcher:iconTextSize="13.0"
+            launcher:name="Pixel 2021"
+            launcher:minWidthDps="367"
+            launcher:iconImageSize="89"
+            launcher:iconTextSize="16"
+            launcher:iconTextSizeLandscape="12"
             launcher:allAppsBorderSpace="16"
             launcher:allAppsCellHeight="104"
             launcher:canBeDefault="true" />
@@ -87,69 +80,29 @@
         launcher:name="4_by_5"
         launcher:numRows="5"
         launcher:numColumns="4"
-        launcher:numFolderRows="4"
-        launcher:numFolderColumns="4"
-        launcher:numHotseatIcons="5"
+        launcher:numFolderRows="3"
+        launcher:numFolderColumns="3"
+        launcher:numHotseatIcons="4"
         launcher:numExtendedHotseatIcons="6"
         launcher:dbFile="launcher_4_by_5.db"
         launcher:inlineNavButtonsEndSpacing="@dimen/taskbar_button_margin_split"
         launcher:defaultLayoutId="@xml/default_workspace_4x5"
+        launcher:workspaceSpecsId="@xml/spec_handheld_workspace_4_col"
+        launcher:allAppsSpecsId="@xml/spec_handheld_all_apps"
+        launcher:folderSpecsId="@xml/spec_handheld_folder_4_col"
+        launcher:hotseatSpecsId="@xml/spec_handheld_hotseat_4_col"
+        launcher:workspaceCellSpecsId="@xml/spec_handheld_workspace_cell_4_col"
+        launcher:allAppsCellSpecsId="@xml/spec_all_apps_cell_match_workspace"
         launcher:deviceCategory="phone|multi_display" >
 
         <display-option
-            launcher:name="Short Stubby"
-            launcher:minWidthDps="275"
-            launcher:minHeightDps="420"
-            launcher:iconImageSize="46"
-            launcher:iconTextSize="13.0"
-            launcher:allAppsBorderSpace="16"
-            launcher:allAppsCellHeight="104"
-            launcher:startAlignTaskbar="true"
-            launcher:startAlignTaskbarLandscape="true"
-            launcher:canBeDefault="true" />
-
-        <display-option
-            launcher:name="Stubby"
-            launcher:minWidthDps="255"
-            launcher:minHeightDps="450"
-            launcher:iconImageSize="46"
-            launcher:iconTextSize="13.0"
-            launcher:allAppsBorderSpace="16"
-            launcher:allAppsCellHeight="104"
-            launcher:startAlignTaskbar="true"
-            launcher:startAlignTaskbarLandscape="true"
-            launcher:canBeDefault="true" />
-
-        <display-option
-            launcher:name="Nexus S"
-            launcher:minWidthDps="296"
-            launcher:minHeightDps="491.33"
-            launcher:iconImageSize="46"
-            launcher:iconTextSize="13.0"
-            launcher:allAppsBorderSpace="16"
-            launcher:allAppsCellHeight="104"
-            launcher:startAlignTaskbar="true"
-            launcher:startAlignTaskbarLandscape="true"
-            launcher:canBeDefault="true" />
-
-        <display-option
-            launcher:name="Nexus 4"
-            launcher:minWidthDps="359"
-            launcher:minHeightDps="567"
-            launcher:iconImageSize="50"
-            launcher:iconTextSize="13.0"
-            launcher:allAppsBorderSpace="16"
-            launcher:allAppsCellHeight="104"
-            launcher:startAlignTaskbar="true"
-            launcher:startAlignTaskbarLandscape="true"
-            launcher:canBeDefault="true" />
-
-        <display-option
-            launcher:name="Nexus 5"
-            launcher:minWidthDps="335"
-            launcher:minHeightDps="567"
-            launcher:iconImageSize="50"
-            launcher:iconTextSize="13.0"
+            launcher:name="Pixel 2021"
+            launcher:minWidthDps="367"
+            launcher:minHeightDps="838"
+            launcher:iconImageSize="66"
+            launcher:iconSizeLandscape="54"
+            launcher:iconTextSize="14"
+            launcher:iconTextSizeLandscape="12"
             launcher:allAppsBorderSpace="16"
             launcher:allAppsCellHeight="104"
             launcher:startAlignTaskbar="true"
@@ -169,14 +122,22 @@
         launcher:dbFile="launcher.db"
         launcher:inlineNavButtonsEndSpacing="@dimen/taskbar_button_margin_split"
         launcher:defaultLayoutId="@xml/default_workspace_5x5"
+        launcher:workspaceSpecsId="@xml/spec_handheld_workspace_5_col"
+        launcher:allAppsSpecsId="@xml/spec_handheld_all_apps"
+        launcher:folderSpecsId="@xml/spec_handheld_folder_5_col"
+        launcher:hotseatSpecsId="@xml/spec_handheld_hotseat_5_col"
+        launcher:workspaceCellSpecsId="@xml/spec_handheld_workspace_cell_5_col"
+        launcher:allAppsCellSpecsId="@xml/spec_all_apps_cell_match_workspace"
         launcher:deviceCategory="phone|multi_display" >
 
         <display-option
-            launcher:name="Large Phone"
-            launcher:minWidthDps="406"
-            launcher:minHeightDps="694"
-            launcher:iconImageSize="56"
-            launcher:iconTextSize="14.4"
+            launcher:name="Pixel 2020"
+            launcher:minWidthDps="387"
+            launcher:minHeightDps="750"
+            launcher:iconImageSize="57"
+            launcher:iconSizeLandscape="59"
+            launcher:iconTextSize="12"
+            launcher:iconTextSizeLandscape="12"
             launcher:allAppsBorderSpace="16"
             launcher:allAppsCellHeight="104"
             launcher:startAlignTaskbar="true"
@@ -184,28 +145,40 @@
             launcher:canBeDefault="true" />
 
         <display-option
-            launcher:name="Large Phone Split Display"
-            launcher:minWidthDps="406"
-            launcher:minHeightDps="694"
-            launcher:iconImageSize="56"
-            launcher:iconTextSize="14.4"
+            launcher:name="Pixel (Split Display)"
+            launcher:minWidthDps="352"
+            launcher:minHeightDps="659.8095"
+            launcher:iconImageSize="52"
+            launcher:iconTextSize="12"
+            launcher:iconTextSizeLandscape="12"
             launcher:allAppsBorderSpace="16"
             launcher:allAppsCellHeight="104"
             launcher:startAlignTaskbar="true"
-            launcher:startAlignTaskbarLandscape="true"
-            launcher:canBeDefault="true" />
+            launcher:startAlignTaskbarLandscape="true" />
 
         <display-option
-            launcher:name="Shorter Stubby"
-            launcher:minWidthDps="255"
-            launcher:minHeightDps="400"
-            launcher:iconImageSize="48"
-            launcher:iconTextSize="13.0"
+            launcher:name="Pixel (Split Display) small"
+            launcher:minWidthDps="413.48"
+            launcher:minHeightDps="777.52"
+            launcher:iconImageSize="52"
+            launcher:iconTextSize="12"
+            launcher:iconTextSizeLandscape="12"
             launcher:allAppsBorderSpace="16"
             launcher:allAppsCellHeight="104"
             launcher:startAlignTaskbar="true"
-            launcher:startAlignTaskbarLandscape="true"
-            launcher:canBeDefault="true" />
+            launcher:startAlignTaskbarLandscape="true" />
+
+        <display-option
+            launcher:name="Pixel (Split Display) large"
+            launcher:minWidthDps="300.4"
+            launcher:minHeightDps="564.89"
+            launcher:iconImageSize="52"
+            launcher:iconTextSize="12"
+            launcher:iconTextSizeLandscape="12"
+            launcher:allAppsBorderSpace="16"
+            launcher:allAppsCellHeight="104"
+            launcher:startAlignTaskbar="true"
+            launcher:startAlignTaskbarLandscape="true" />
 
     </grid-option>
 
@@ -218,14 +191,22 @@
         launcher:numHotseatIcons="5"
         launcher:dbFile="launcher_5_by_6.db"
         launcher:defaultLayoutId="@xml/default_workspace_5x6"
+        launcher:workspaceSpecsId="@xml/spec_handheld_workspace_5_col"
+        launcher:allAppsSpecsId="@xml/spec_handheld_all_apps"
+        launcher:folderSpecsId="@xml/spec_handheld_folder_5_col"
+        launcher:hotseatSpecsId="@xml/spec_handheld_hotseat_5_col"
+        launcher:workspaceCellSpecsId="@xml/spec_handheld_workspace_cell_5_col"
+        launcher:allAppsCellSpecsId="@xml/spec_all_apps_cell_match_workspace"
         launcher:deviceCategory="phone|multi_display" >
 
         <display-option
-            launcher:name="Large Phone"
-            launcher:minWidthDps="406"
-            launcher:minHeightDps="694"
-            launcher:iconImageSize="56"
-            launcher:iconTextSize="13.0"
+            launcher:name="Pixel 2020"
+            launcher:minWidthDps="387"
+            launcher:minHeightDps="750"
+            launcher:iconImageSize="57"
+            launcher:iconSizeLandscape="59"
+            launcher:iconTextSize="12"
+            launcher:iconTextSizeLandscape="12"
             launcher:allAppsBorderSpace="16"
             launcher:allAppsCellHeight="104"
             launcher:startAlignTaskbar="true"
@@ -243,14 +224,22 @@
         launcher:numHotseatIcons="5"
         launcher:dbFile="launcher_5_by_7.db"
         launcher:defaultLayoutId="@xml/default_workspace_5x7"
+        launcher:workspaceSpecsId="@xml/spec_handheld_workspace_5_col"
+        launcher:allAppsSpecsId="@xml/spec_handheld_all_apps"
+        launcher:folderSpecsId="@xml/spec_handheld_folder_5_col"
+        launcher:hotseatSpecsId="@xml/spec_handheld_hotseat_5_col"
+        launcher:workspaceCellSpecsId="@xml/spec_handheld_workspace_cell_5_col"
+        launcher:allAppsCellSpecsId="@xml/spec_all_apps_cell_match_workspace"
         launcher:deviceCategory="phone|multi_display" >
 
         <display-option
-            launcher:name="Large Phone"
-            launcher:minWidthDps="406"
-            launcher:minHeightDps="694"
-            launcher:iconImageSize="56"
-            launcher:iconTextSize="13.0"
+            launcher:name="Pixel 2020"
+            launcher:minWidthDps="387"
+            launcher:minHeightDps="750"
+            launcher:iconImageSize="57"
+            launcher:iconSizeLandscape="59"
+            launcher:iconTextSize="12"
+            launcher:iconTextSizeLandscape="12"
             launcher:allAppsBorderSpace="16"
             launcher:allAppsCellHeight="104"
             launcher:startAlignTaskbar="true"
@@ -273,35 +262,165 @@
         launcher:devicePaddingId="@xml/paddings_6x5"
         launcher:dbFile="launcher_6_by_5.db"
         launcher:defaultLayoutId="@xml/default_workspace_6x5"
+        launcher:workspaceSpecsId="@xml/spec_tablet_workspace_6x5"
+        launcher:allAppsSpecsId="@xml/spec_tablet_all_apps_6x5"
+        launcher:folderSpecsId="@xml/spec_tablet_folder_6x5"
+        launcher:hotseatSpecsId="@xml/spec_tablet_hotseat_6x5"
+        launcher:workspaceCellSpecsId="@xml/spec_tablet_workspace_cell_6x5"
+        launcher:allAppsCellSpecsId="@xml/spec_all_apps_cell_match_workspace"
         launcher:deviceCategory="tablet" >
 
         <display-option
-            launcher:name="Tablet"
-            launcher:minWidthDps="900"
-            launcher:minHeightDps="820"
-            launcher:minCellHeight="120"
-            launcher:minCellWidth="102"
-            launcher:minCellHeightLandscape="104"
-            launcher:minCellWidthLandscape="120"
-            launcher:iconImageSize="60"
+            launcher:name="Pixel C"
+            launcher:minWidthDps="800"
+            launcher:minHeightDps="748"
+            launcher:iconImageSize="66"
             launcher:iconTextSize="14"
-            launcher:borderSpaceHorizontal="16"
-            launcher:borderSpaceVertical="64"
-            launcher:borderSpaceLandscapeHorizontal="64"
-            launcher:borderSpaceLandscapeVertical="16"
-            launcher:horizontalMargin="54"
-            launcher:horizontalMarginLandscape="120"
-            launcher:allAppsCellWidth="96"
-            launcher:allAppsCellHeight="142"
-            launcher:allAppsCellWidthLandscape="126"
-            launcher:allAppsCellHeightLandscape="126"
-            launcher:allAppsIconSize="60"
-            launcher:allAppsIconTextSize="14"
-            launcher:allAppsBorderSpaceHorizontal="8"
-            launcher:allAppsBorderSpaceVertical="16"
-            launcher:allAppsBorderSpaceLandscape="16"
-            launcher:hotseatBarBottomSpace="76"
-            launcher:hotseatBarBottomSpaceLandscape="40"
+            launcher:iconTextSizeLandscape="14"
+            launcher:allAppsBorderSpace="16"
+            launcher:allAppsCellHeight="104"
+            launcher:startAlignTaskbar="true"
+            launcher:startAlignTaskbarLandscape="true"
+            launcher:canBeDefault="true" />
+
+        <display-option
+            launcher:name="Pixel C (display: small)"
+            launcher:minWidthDps="941"
+            launcher:minHeightDps="880"
+            launcher:iconImageSize="66"
+            launcher:iconTextSize="14"
+            launcher:iconTextSizeLandscape="14"
+            launcher:allAppsBorderSpace="16"
+            launcher:allAppsCellHeight="104"
+            launcher:startAlignTaskbar="true"
+            launcher:startAlignTaskbarLandscape="true"
+            launcher:canBeDefault="true" />
+
+        <display-option
+            launcher:name="Pixel C (display: large)"
+            launcher:minWidthDps="723"
+            launcher:minHeightDps="676"
+            launcher:iconImageSize="66"
+            launcher:iconTextSize="14"
+            launcher:iconTextSizeLandscape="14"
+            launcher:allAppsBorderSpace="16"
+            launcher:allAppsCellHeight="104"
+            launcher:startAlignTaskbar="true"
+            launcher:startAlignTaskbarLandscape="true"
+            launcher:canBeDefault="true" />
+
+        <display-option
+            launcher:name="Pixel C (display: larger)"
+            launcher:minWidthDps="656"
+            launcher:minHeightDps="613"
+            launcher:iconImageSize="66"
+            launcher:iconTextSize="14"
+            launcher:iconTextSizeLandscape="14"
+            launcher:allAppsBorderSpace="16"
+            launcher:allAppsCellHeight="104"
+            launcher:startAlignTaskbar="true"
+            launcher:startAlignTaskbarLandscape="true"
+            launcher:canBeDefault="true" />
+
+        <display-option
+            launcher:name="Pixel C (display: largest)"
+            launcher:minWidthDps="603"
+            launcher:minHeightDps="564"
+            launcher:iconImageSize="66"
+            launcher:iconTextSize="14"
+            launcher:iconTextSizeLandscape="14"
+            launcher:allAppsBorderSpace="16"
+            launcher:allAppsCellHeight="104"
+            launcher:startAlignTaskbar="true"
+            launcher:startAlignTaskbarLandscape="true"
+            launcher:canBeDefault="true" />
+
+    </grid-option>
+
+    <grid-option
+        launcher:name="5_by_8"
+        launcher:numRows="8"
+        launcher:numColumns="5"
+        launcher:numSearchContainerColumns="3"
+        launcher:numFolderRows="3"
+        launcher:numFolderColumns="3"
+        launcher:numHotseatIcons="6"
+        launcher:numAllAppsColumns="6"
+        launcher:isScalable="true"
+        launcher:inlineNavButtonsEndSpacing="@dimen/taskbar_button_margin_6_5"
+        launcher:devicePaddingId="@xml/paddings_5x8"
+        launcher:dbFile="launcher_5_by_8.db"
+        launcher:defaultLayoutId="@xml/default_workspace_5x8"
+        launcher:workspaceSpecsId="@xml/spec_tablet_workspace_5x8"
+        launcher:allAppsSpecsId="@xml/spec_tablet_all_apps_5x8"
+        launcher:folderSpecsId="@xml/spec_tablet_folder_5x8"
+        launcher:hotseatSpecsId="@xml/spec_tablet_hotseat_5x8"
+        launcher:workspaceCellSpecsId="@xml/spec_tablet_workspace_cell_5x8"
+        launcher:allAppsCellSpecsId="@xml/spec_all_apps_cell_match_workspace"
+        launcher:deviceCategory="tablet" >
+
+        <display-option
+            launcher:name="Pixel C"
+            launcher:minWidthDps="800"
+            launcher:minHeightDps="748"
+            launcher:iconImageSize="66"
+            launcher:iconTextSize="12"
+            launcher:iconTextSizeLandscape="12"
+            launcher:allAppsBorderSpace="16"
+            launcher:allAppsCellHeight="104"
+            launcher:startAlignTaskbar="true"
+            launcher:startAlignTaskbarLandscape="true"
+            launcher:canBeDefault="true" />
+
+        <display-option
+            launcher:name="Pixel C (display: small)"
+            launcher:minWidthDps="941"
+            launcher:minHeightDps="880"
+            launcher:iconImageSize="66"
+            launcher:iconTextSize="12"
+            launcher:iconTextSizeLandscape="12"
+            launcher:allAppsBorderSpace="16"
+            launcher:allAppsCellHeight="104"
+            launcher:startAlignTaskbar="true"
+            launcher:startAlignTaskbarLandscape="true"
+            launcher:canBeDefault="true" />
+
+        <display-option
+            launcher:name="Pixel C (display: large)"
+            launcher:minWidthDps="723"
+            launcher:minHeightDps="676"
+            launcher:iconImageSize="66"
+            launcher:iconTextSize="12"
+            launcher:iconTextSizeLandscape="12"
+            launcher:allAppsBorderSpace="16"
+            launcher:allAppsCellHeight="104"
+            launcher:startAlignTaskbar="true"
+            launcher:startAlignTaskbarLandscape="true"
+            launcher:canBeDefault="true" />
+
+        <display-option
+            launcher:name="Pixel C (display: larger)"
+            launcher:minWidthDps="656"
+            launcher:minHeightDps="613"
+            launcher:iconImageSize="66"
+            launcher:iconSizeLandscape="52"
+            launcher:iconTextSize="12"
+            launcher:iconTextSizeLandscape="12"
+            launcher:allAppsBorderSpace="16"
+            launcher:allAppsCellHeight="104"
+            launcher:startAlignTaskbar="true"
+            launcher:startAlignTaskbarLandscape="true"
+            launcher:canBeDefault="true" />
+
+        <display-option
+            launcher:name="Pixel C (display: largest)"
+            launcher:minWidthDps="603"
+            launcher:minHeightDps="564"
+            launcher:iconImageSize="66"
+            launcher:iconTextSize="12"
+            launcher:iconTextSizeLandscape="12"
+            launcher:allAppsBorderSpace="16"
+            launcher:allAppsCellHeight="104"
             launcher:startAlignTaskbar="true"
             launcher:startAlignTaskbarLandscape="true"
             launcher:canBeDefault="true" />
@@ -322,60 +441,23 @@
         launcher:devicePaddingId="@xml/paddings_6x5"
         launcher:dbFile="launcher_6_by_5.db"
         launcher:defaultLayoutId="@xml/default_workspace_6x5"
+        launcher:workspaceSpecsId="@xml/spec_landscape_optimized_desktop_workspace"
+        launcher:allAppsSpecsId="@xml/spec_desktop_all_apps"
+        launcher:folderSpecsId="@xml/spec_desktop_folder"
+        launcher:hotseatSpecsId="@xml/spec_desktop_hotseat"
+        launcher:workspaceCellSpecsId="@xml/spec_desktop_workspace_cell"
+        launcher:allAppsCellSpecsId="@xml/spec_all_apps_cell_match_workspace"
         launcher:deviceCategory="desktop" >
 
         <display-option
-            launcher:name="Desktop"
-            launcher:minWidthDps="900"
-            launcher:minHeightDps="820"
-            launcher:minCellHeight="120"
-            launcher:minCellWidth="102"
-            launcher:minCellHeightLandscape="104"
-            launcher:minCellWidthLandscape="120"
-            launcher:iconImageSize="60"
-            launcher:iconTextSize="14"
-            launcher:borderSpaceHorizontal="16"
-            launcher:borderSpaceVertical="64"
-            launcher:borderSpaceLandscapeHorizontal="64"
-            launcher:borderSpaceLandscapeVertical="16"
-            launcher:horizontalMargin="54"
-            launcher:horizontalMarginLandscape="120"
-            launcher:allAppsCellWidth="96"
-            launcher:allAppsCellHeight="142"
-            launcher:allAppsCellWidthLandscape="126"
-            launcher:allAppsCellHeightLandscape="126"
-            launcher:allAppsIconSize="60"
-            launcher:allAppsIconTextSize="14"
-            launcher:allAppsBorderSpaceHorizontal="8"
-            launcher:allAppsBorderSpaceVertical="16"
-            launcher:allAppsBorderSpaceLandscape="16"
-            launcher:hotseatBarBottomSpace="76"
-            launcher:hotseatBarBottomSpaceLandscape="40"
-            launcher:canBeDefault="true" />
-
-    </grid-option>
-
-    <grid-option
-        launcher:name="6_by_6"
-        launcher:numRows="6"
-        launcher:numColumns="6"
-        launcher:numFolderRows="5"
-        launcher:numFolderColumns="5"
-        launcher:numHotseatIcons="6"
-        launcher:dbFile="launcher_6_by_6.db"
-        launcher:defaultLayoutId="@xml/default_workspace_6x6"
-        launcher:deviceCategory="phone|multi_display" >
-
-        <display-option
-            launcher:name="Large Phone"
-            launcher:minWidthDps="406"
-            launcher:minHeightDps="694"
+            launcher:name="Desktop Device"
+            launcher:minWidthDps="1280"
+            launcher:minHeightDps="800"
             launcher:iconImageSize="48"
-            launcher:iconTextSize="13.0"
+            launcher:iconTextSize="12"
+            launcher:iconTextSizeLandscape="12"
             launcher:allAppsBorderSpace="16"
             launcher:allAppsCellHeight="104"
-            launcher:startAlignTaskbar="true"
-            launcher:startAlignTaskbarLandscape="true"
             launcher:canBeDefault="true" />
 
     </grid-option>
@@ -405,16 +487,12 @@
         launcher:deviceCategory="phone">
 
         <display-option
-            launcher:name="Fixed Landscape"
+            launcher:name="Pixel 2020"
             launcher:minWidthDps="387"
-            launcher:minHeightDps="750"
-            launcher:minCellHeight="108"
-            launcher:minCellWidth="61"
-            launcher:borderSpace="16"
-            launcher:horizontalMargin="22"
             launcher:iconImageSize="57"
             launcher:iconSizeLandscape="59"
             launcher:iconTextSize="12"
+            launcher:iconTextSizeLandscape="12"
             launcher:allAppsBorderSpace="16"
             launcher:allAppsCellHeight="104"
             launcher:canBeDefault="true" />
