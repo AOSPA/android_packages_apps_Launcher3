@@ -3,10 +3,11 @@
     <specs launcher:maxAspectRatio="@dimen/aspect_ratio_landscape">
         <cellSpec
             launcher:dimensionType="height"
-            launcher:maxAvailableSize="9999dp">
-            <iconDrawablePadding launcher:matchWorkspace="true" />
-            <iconSize launcher:matchWorkspace="true" />
-            <iconTextSize launcher:matchWorkspace="true" />
+            launcher:maxAvailableSize="9999dp"
+            launcher:maxLineCountMatchesWorkspace="true">
+            <iconDrawablePadding launcher:matchWorkspace="true"/>
+            <iconSize launcher:matchWorkspace="true"/>
+            <iconTextSize launcher:matchWorkspace="true"/>
         </cellSpec>
     </specs>
 </cellSpecs>
