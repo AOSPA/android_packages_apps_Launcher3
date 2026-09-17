@@ -15,10 +15,8 @@
 -->
 
 <favorites xmlns:launcher="http://schemas.android.com/apk/res-auto/com.android.launcher3">
-
     <!-- Hotseat (We use the screen as the position of the item in the hotseat) -->
-    <!-- Messaging, [All Apps], Dialer -->
-
+    <!-- Messaging, Dialer -->
     <resolve
         launcher:container="-101"
         launcher:screen="0"
@@ -30,9 +28,6 @@
         <favorite launcher:uri="mms:" />
         <favorite launcher:uri="mmsto:" />
     </resolve>
-
-    <!-- All Apps -->
-
     <resolve
         launcher:container="-101"
         launcher:screen="2"
@@ -42,7 +37,6 @@
         <favorite launcher:uri="tel:123" />
         <favorite launcher:uri="#Intent;action=android.intent.action.CALL_BUTTON;end" />
     </resolve>
-
     <!-- Bottom row -->
     <resolve
         launcher:screen="0"
@@ -51,7 +45,6 @@
         <favorite launcher:uri="#Intent;action=android.intent.action.MAIN;category=android.intent.category.APP_EMAIL;end" />
         <favorite launcher:uri="mailto:" />
     </resolve>
-
     <resolve
         launcher:screen="0"
         launcher:x="1"
@@ -59,7 +52,6 @@
         <favorite launcher:uri="#Intent;action=android.intent.action.MAIN;category=android.intent.category.APP_GALLERY;end" />
         <favorite launcher:uri="#Intent;type=images/*;end" />
     </resolve>
-
     <resolve
         launcher:screen="0"
         launcher:x="2"
@@ -67,5 +59,4 @@
         <favorite launcher:uri="#Intent;action=android.intent.action.MAIN;category=android.intent.category.APP_MARKET;end" />
         <favorite launcher:uri="market://details?id=com.android.launcher" />
     </resolve>
-
 </favorites>
