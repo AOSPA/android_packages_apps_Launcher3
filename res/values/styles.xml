@@ -408,8 +408,8 @@
         <item name="keyShadowOffsetY">.5dp</item>
     </style>
 
-    <!-- Intentionally empty so we can override -->
     <style name="BaseIcon.Workspace" parent="BaseIcon.Workspace.Shadows">
+        <item name="android:fontFamily">variable-title-small</item>
     </style>
 
     <!-- Theme for the popup container -->
