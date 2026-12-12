@@ -19,6 +19,7 @@ package com.android.launcher3.model
 import android.app.admin.DevicePolicyManager.ACTION_DEVICE_POLICY_RESOURCE_UPDATED
 import android.content.ComponentName
 import android.content.Context
+import android.content.Intent
 import android.content.pm.LauncherApps
 import android.content.pm.LauncherApps.ArchiveCompatibilityParams
 import android.util.Log
@@ -28,7 +29,10 @@ import com.android.launcher3.Flags
 import com.android.launcher3.InvariantDeviceProfile
 import com.android.launcher3.InvariantDeviceProfile.OnIDPChangeListener
 import com.android.launcher3.LauncherModel
+import com.android.launcher3.LauncherPrefChangeListener
 import com.android.launcher3.LauncherPrefs
+import com.android.launcher3.LauncherPrefs.Companion.CACHED_ICON_PACK
+import com.android.launcher3.LauncherPrefs.Companion.ICON_PACK
 import com.android.launcher3.Utilities
 import com.android.launcher3.automation.AutomationRepository
 import com.android.launcher3.dagger.ApplicationContext
@@ -38,6 +42,7 @@ import com.android.launcher3.homescreenfiles.HomeScreenFilesProvider
 import com.android.launcher3.homescreenfiles.HomeScreenFilesUpdateTask
 import com.android.launcher3.icons.IconCache
 import com.android.launcher3.icons.IconChangeTracker
+import com.android.launcher3.icons.LauncherIconProvider
 import com.android.launcher3.icons.LauncherIcons.IconPool
 import com.android.launcher3.logging.FileLog
 import com.android.launcher3.model.tasks.AutomationChangedTask
@@ -73,6 +78,7 @@ constructor(
     @ApplicationContext private val context: Context,
     private val iconPool: IconPool,
     private val iconCache: IconCache,
+    private val iconProvider: LauncherIconProvider,
     private val idp: InvariantDeviceProfile,
     private val themeManager: ThemeManager,
     private val userCache: UserCache,
@@ -93,6 +99,7 @@ constructor(
 
     fun initialize(model: LauncherModel) {
         initializeDisplayEvents(model)
+        initializeIconPack(model)
 
         // System changes
         val modelCallbacks = model.newModelCallbacks()
@@ -187,6 +194,46 @@ constructor(
                 )
             }
         )
+    }
+
+    private fun initializeIconPack(model: LauncherModel) {
+        fun refresh() {
+            val packVersion = iconProvider.refreshIconPack()
+            if (packVersion == prefs.get(CACHED_ICON_PACK)) return
+
+            if (iconCache.clearIconPackCache()) prefs.put(CACHED_ICON_PACK, packVersion)
+            model.reloadIfActive("icon-pack-changed")
+        }
+
+        val listener = LauncherPrefChangeListener {
+            if (it == ICON_PACK.sharedPrefKey) MODEL_EXECUTOR.execute { refresh() }
+        }
+        prefs.addListener(listener, ICON_PACK)
+        lifeCycle.addCloseable { prefs.removeListener(listener, ICON_PACK) }
+
+        val receiver =
+            SimpleBroadcastReceiver(context, MODEL_EXECUTOR) { intent ->
+                val selectedPack = prefs.get(ICON_PACK)
+                if (
+                    selectedPack.isNotEmpty() &&
+                        intent.data?.schemeSpecificPart == selectedPack &&
+                        !(intent.action == Intent.ACTION_PACKAGE_REMOVED &&
+                            intent.getBooleanExtra(Intent.EXTRA_REPLACING, false))
+                ) {
+                    refresh()
+                }
+            }
+        receiver.register(
+            SimpleBroadcastReceiver.packageFilter(
+                null,
+                Intent.ACTION_PACKAGE_ADDED,
+                Intent.ACTION_PACKAGE_CHANGED,
+                Intent.ACTION_PACKAGE_REMOVED,
+            ),
+            Context.RECEIVER_EXPORTED,
+        )
+        lifeCycle.addCloseable(receiver)
+        MODEL_EXECUTOR.execute { refresh() }
     }
 
     fun initializeDisplayEvents(model: LauncherModel) {

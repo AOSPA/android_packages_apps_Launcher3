@@ -144,6 +144,20 @@ constructor(
         apps.forEach { addIconToDBAndMemCache(it, LauncherActivityCachingLogic, userSerial) }
     }
 
+    /** Discards rendered icons when their pack changes and cancels pending updates. */
+    @Synchronized
+    fun clearIconPackCache(): Boolean {
+        getUpdateHandler()
+        clearMemoryCache()
+        return try {
+            iconDb.clear()
+            true
+        } catch (e: SQLiteException) {
+            Log.w(TAG, "Could not clear the icon pack cache", e)
+            false
+        }
+    }
+
     /** Closes the cache DB. This will clear any in-memory cache. */
     fun close() {
         // Close the actual DB on the same thread where the cache is used.

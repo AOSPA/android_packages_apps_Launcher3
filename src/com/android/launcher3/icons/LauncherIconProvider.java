@@ -15,13 +15,20 @@
  */
 package com.android.launcher3.icons;
 
+import android.content.ComponentName;
 import android.content.Context;
+import android.content.pm.ApplicationInfo;
+import android.content.pm.ComponentInfo;
 import android.content.res.Resources;
 import android.content.res.XmlResourceParser;
+import android.graphics.drawable.Drawable;
 import android.text.TextUtils;
 import android.util.ArrayMap;
 import android.util.Log;
 
+import androidx.annotation.Nullable;
+
+import com.android.launcher3.LauncherPrefs;
 import com.android.launcher3.R;
 import com.android.launcher3.config.FeatureFlags;
 import com.android.launcher3.dagger.ApplicationContext;
@@ -32,6 +39,7 @@ import org.xmlpull.v1.XmlPullParser;
 
 import java.util.Collections;
 import java.util.Map;
+import java.util.Objects;
 
 import javax.inject.Inject;
 
@@ -51,14 +59,47 @@ public class LauncherIconProvider extends IconProvider {
     private Map<String, ThemeData> mThemedIconMap;
 
     protected final ThemeManager mThemeManager;
+    private final LauncherPrefs mPrefs;
+
+    @Nullable private volatile LauncherIconPack mIconPack;
+    @Nullable private String mIconPackVersion;
 
     @Inject
     public LauncherIconProvider(
             @ApplicationContext Context context,
-            ThemeManager themeManager) {
+            ThemeManager themeManager,
+            LauncherPrefs prefs) {
         super(context);
         mThemeManager = themeManager;
+        mPrefs = prefs;
         mThemedIconMap = FeatureFlags.USE_LOCAL_ICON_OVERRIDES.get() ? null : DISABLED_MAP;
+    }
+
+    /** Loads a new mapping when the selected pack is changed, updated, or removed. */
+    public synchronized String refreshIconPack() {
+        String packageName = mPrefs.get(LauncherPrefs.ICON_PACK);
+        String version = LauncherIconPack.getVersion(mContext.getPackageManager(), packageName);
+        if (!Objects.equals(mIconPackVersion, version)) {
+            mIconPack = version == null ? null
+                    : LauncherIconPack.load(mContext.getPackageManager(), packageName);
+            mIconPackVersion = version;
+        }
+        return mIconPack == null || version == null ? "" : version;
+    }
+
+    @Override
+    public Drawable getIcon(ComponentInfo info, int iconDpi) {
+        LauncherIconPack pack = mIconPack;
+        Drawable icon = pack == null ? null : pack.getIcon(
+                new ComponentName(info.packageName, info.name), iconDpi);
+        return icon == null ? super.getIcon(info, iconDpi) : icon;
+    }
+
+    @Override
+    public Drawable getIcon(ApplicationInfo info, int iconDpi) {
+        LauncherIconPack pack = mIconPack;
+        Drawable icon = pack == null ? null : pack.getApplicationIcon(info.packageName, iconDpi);
+        return icon == null ? super.getIcon(info, iconDpi) : icon;
     }
 
     @Override
@@ -69,8 +110,10 @@ public class LauncherIconProvider extends IconProvider {
     @Override
     public void updateSystemState() {
         super.updateSystemState();
+        String packVersion = refreshIconPack();
+        String theme = mThemeManager.getIconState().getThemeCode();
         mSystemState = mSystemState.withTheme(
-                mThemeManager.getIconState().getThemeCode(),
+                packVersion.isEmpty() ? theme : theme + "|icon-pack=" + packVersion,
                 mThemeManager.getIconState().isCircle());
     }
 

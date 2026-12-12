@@ -25,8 +25,10 @@ import static com.android.launcher3.BuildConfig.IS_STUDIO_BUILD;
 import static com.android.launcher3.InvariantDeviceProfile.TYPE_MULTI_DISPLAY;
 import static com.android.launcher3.InvariantDeviceProfile.TYPE_TABLET;
 import static com.android.launcher3.util.Executors.MAIN_EXECUTOR;
+import static com.android.launcher3.util.Executors.UI_HELPER_EXECUTOR;
 
 import android.app.Activity;
+import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.SharedPreferences.OnSharedPreferenceChangeListener;
@@ -47,6 +49,7 @@ import androidx.core.view.WindowCompat;
 import androidx.fragment.app.DialogFragment;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
+import androidx.preference.ListPreference;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceFragmentCompat;
 import androidx.preference.PreferenceFragmentCompat.OnPreferenceStartFragmentCallback;
@@ -66,11 +69,14 @@ import com.android.launcher3.R;
 import com.android.launcher3.Utilities;
 import com.android.launcher3.display.DisplayController;
 import com.android.launcher3.display.LauncherDisplayInfo;
+import com.android.launcher3.icons.LauncherIconPack;
 import com.android.launcher3.util.SafeCloseable;
 import com.android.launcher3.util.SettingsCache;
 import com.android.settingslib.collapsingtoolbar.CollapsingToolbarBaseActivity;
 import com.android.settingslib.widget.SettingsBasePreferenceFragment;
 import com.android.settingslib.widget.SettingsThemeHelper;
+
+import java.util.List;
 
 /**
  * Settings activity for Launcher.
@@ -388,6 +394,7 @@ public class SettingsActivity extends CollapsingToolbarBaseActivity
         @Override
         public void onResume() {
             super.onResume();
+            updateIconPackPreference();
 
             if (isAdded() && !mPreferenceHighlighted) {
                 PreferenceHighlighter highlighter = createHighlighter();
@@ -400,6 +407,42 @@ public class SettingsActivity extends CollapsingToolbarBaseActivity
             if (mRestartOnResume) {
                 recreateActivityNow();
             }
+        }
+
+        private void updateIconPackPreference() {
+            ListPreference preference = findPreference(LauncherPrefs.ICON_PACK.getSharedPrefKey());
+            if (preference == null) {
+                return;
+            }
+            Context context = requireContext().getApplicationContext();
+            UI_HELPER_EXECUTOR.execute(() -> {
+                List<LauncherIconPack.InstalledPack> packs =
+                        LauncherIconPack.getInstalledPacks(context);
+                MAIN_EXECUTOR.execute(() -> {
+                    if (!isAdded()) {
+                        return;
+                    }
+
+                    CharSequence[] names = new CharSequence[packs.size() + 1];
+                    CharSequence[] values = new CharSequence[names.length];
+                    names[0] = getText(R.string.icon_pack_default);
+                    values[0] = "";
+                    for (int i = 0; i < packs.size(); i++) {
+                        names[i + 1] = packs.get(i).getLabel();
+                        values[i + 1] = packs.get(i).getPackageName();
+                    }
+                    preference.setEntries(names);
+                    preference.setEntryValues(values);
+                    preference.setSummaryProvider(ignored -> {
+                        if (packs.isEmpty()) {
+                            return getText(R.string.icon_pack_none_installed);
+                        }
+                        CharSequence entry = preference.getEntry();
+                        return entry == null ? names[0] : entry;
+                    });
+                    preference.setEnabled(!packs.isEmpty());
+                });
+            });
         }
 
         @Override

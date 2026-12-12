@@ -85,4 +85,8 @@
 
     <!-- Widget categories -->
 
+    <!-- Home settings preference for installed application icon packs. -->
+    <string name="icon_pack_title">Icon pack</string>
+    <string name="icon_pack_default">Default</string>
+    <string name="icon_pack_none_installed">Install a compatible icon pack to add more choices</string>
 </resources>

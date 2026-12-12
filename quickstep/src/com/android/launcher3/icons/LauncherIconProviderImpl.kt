@@ -24,6 +24,7 @@ import android.graphics.drawable.AdaptiveIconDrawable
 import android.graphics.drawable.Drawable
 import android.util.Log
 import com.android.launcher3.LauncherModel
+import com.android.launcher3.LauncherPrefs
 import com.android.launcher3.dagger.ApplicationContext
 import com.android.launcher3.dagger.LauncherAppSingleton
 import com.android.launcher3.graphics.ShapeDelegate.Circle
@@ -49,12 +50,13 @@ class LauncherIconProviderImpl
 constructor(
     @ApplicationContext ctx: Context,
     themeManager: ThemeManager,
+    prefs: LauncherPrefs,
     private val modelProvider: Provider<LauncherModel>,
     private val iconChangeTracker: IconChangeTracker,
     private val iconCacheProvider: Provider<IconCache>,
     pluginManagerWrapper: PluginManagerWrapper,
     lifecycle: DaggerSingletonTracker,
-) : LauncherIconProvider(ctx, themeManager), PluginListener<IconProcessorPlugin> {
+) : LauncherIconProvider(ctx, themeManager, prefs), PluginListener<IconProcessorPlugin> {
 
     init {
         pluginManagerWrapper.addPluginListener(this, IconProcessorPlugin::class.java)

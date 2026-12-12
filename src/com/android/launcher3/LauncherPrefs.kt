@@ -261,6 +261,8 @@ constructor(@ApplicationContext private val encryptedContext: Context) {
                 DefaultsValueProvider.get(context).enableTwoLineToggle
             }
 
+        @JvmField val ICON_PACK = backedUpItem("pref_icon_pack", "")
+        @JvmField val CACHED_ICON_PACK = nonRestorableItem("cached_icon_pack", "")
         @JvmField val ALLAPPS_THEMED_ICONS = backedUpItem("pref_allapps_themed_icons", false)
         @JvmField val DRAWER_OPEN_KEYBOARD = backedUpItem("pref_drawer_open_keyboard", false)
         @JvmField val FONT_SIZE = backedUpItem("pref_font_size", 100)

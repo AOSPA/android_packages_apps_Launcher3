@@ -46,6 +46,12 @@
         android:summaryOn="@string/settings_lock_layout_summary_on"
         android:summaryOff="@string/settings_lock_layout_summary_off" />
 
+    <ListPreference
+        android:key="pref_icon_pack"
+        android:title="@string/icon_pack_title"
+        android:defaultValue=""
+        android:enabled="false" />
+
     <androidx.preference.PreferenceCategory
         android:key="google_category"
         android:title="@string/category_google">
